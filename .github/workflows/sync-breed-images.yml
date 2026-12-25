@@ -1,0 +1,61 @@
+name: Sync Breed Images Manifest
+
+on:
+  push:
+    paths:
+      - 'assert/**'
+
+permissions:
+  contents: write
+
+jobs:
+  sync-manifest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate breed image manifests
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const breeds = [
+              "Sonali Chicken",
+              "Giriraja Chicken",
+              "Country Chicken",
+              "White Duck",
+              "Country Duck",
+              "Kadaknath Chicken"
+            ];
+            const imgRe = /\.(jpe?g|png|webp|gif|avif)$/i;
+            const manifest = {};
+            for (const breed of breeds) {
+              const dir = path.join("assert", breed);
+              if (fs.existsSync(dir)) {
+                manifest[breed] = fs.readdirSync(dir)
+                  .filter((f) => imgRe.test(f))
+                  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }));
+              } else {
+                manifest[breed] = [];
+              }
+            }
+            const json = JSON.stringify(manifest, null, 2);
+            fs.writeFileSync("assert/breeds-manifest.json", json + "\n");
+            fs.writeFileSync(
+              "assert/breeds-manifest.js",
+              "// Auto-generated manifest of breed images in assert/\n" +
+              "// Run update-breed-images.bat if opening index.html directly via file:// after adding images.\n" +
+              "window.ATK_BREEDS_MANIFEST = " + json + ";\n"
+            );
+          '
+
+      - name: Commit updated manifests if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assert/breeds-manifest.json assert/breeds-manifest.js
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update breed images manifest"
+            git push
+          fi

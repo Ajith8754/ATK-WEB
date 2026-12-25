@@ -3,38 +3,246 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ATK Poultry and Farm</title>
+  <title>ATK Poultry &amp; Farm — Fresh Country Chicken, Broiler, Eggs &amp; Chicks</title>
   <link rel="icon" type="image/png" href="assert/ATK Poultry Farm Crest Logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <div class="logo">
-      <img src="assert/ATK Poultry Farm Crest Logo.png" alt="ATK Poultry & Farm Logo" class="logo-img">
-    </div>
-    <nav>
+  <header id="siteHeader">
+    <a href="#home" class="logo" aria-label="ATK Poultry and Farm Home">
+      <img src="assert/ATK Poultry Farm Crest Logo.png" alt="ATK Poultry &amp; Farm Logo" class="logo-img">
+      <div class="logo-text">
+        <span class="logo-title">ATK Poultry</span>
+        <span class="logo-sub">&amp; Since 2005</span>
+      </div>
+    </a>
+
+    <nav id="mainNav" aria-label="Primary Navigation">
       <ul class="nav-links">
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#services">Services</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#faq">FAQ</a></li>
-        <li><a href="#reviews">Reviews</a></li>
-        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="#home" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#products" class="nav-link">Products</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
+        <li><a href="#reviews" class="nav-link">Reviews</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
     </nav>
+
+    <div class="header-actions">
+      <a href="#contact" class="header-cta">
+        <span>Get Quote</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </a>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mainNav">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
   </header>
 
+  <!-- 🏡 HOME HERO SECTION - Animated Asymmetric Bento Showcase -->
   <section id="home" class="hero">
-    <div class="hero-content">
-      <h1>Welcome to ATK Poultry and Farm</h1>
-      <p>Fresh & Healthy Poultry Products Direct From the Farm</p>
-      <a href="#products" class="btn">Explore Products</a>
+
+    <!-- Moving Background Slideshow Images -->
+    <div class="hero-slideshow" id="heroSlideshow" aria-hidden="true">
+      <div class="hero-bg-slide active" style="background-image: url('assert/Sonali Chicken/so1.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assert/Giriraja Chicken/ki1.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assert/Country Chicken/na1.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assert/White Duck/d1.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assert/Country Duck/va1.jpg');"></div>
+      <div class="hero-bg-slide" style="background-image: url('assert/Kadaknath Chicken/kk1.webp');"></div>
+    </div>
+
+    <!-- Layered Gradient, Architectural Grid & Aurora Glow Overlays -->
+    <div class="hero-overlay"></div>
+    <div class="hero-grid-pattern" aria-hidden="true"></div>
+    <div class="hero-aurora" aria-hidden="true">
+      <span class="aurora-orb orb-1"></span>
+      <span class="aurora-orb orb-2"></span>
+      <span class="aurora-orb orb-3"></span>
+    </div>
+    <div class="hero-particles" aria-hidden="true">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+      <span class="particle p5"></span>
+      <span class="particle p6"></span>
+    </div>
+
+    <!-- Main Hero Container -->
+    <div class="hero-container">
+      <!-- Left Content Column -->
+      <div class="hero-left">
+        <div class="hero-badge hero-anim" style="--anim-delay: 0.06s;">
+          <span class="badge-dot"></span>
+          <span>Dharmapuri's Trusted Farm · இயற்கை பண்ணை</span>
+        </div>
+
+        <h1 class="hero-headline hero-anim" style="--anim-delay: 0.16s;">
+          <span class="headline-kicker">ATK Poultry &amp; Farm · Est. 2015</span>
+          <span class="headline-main">Pure Farm Breeds,</span>
+          <span class="headline-accent">Raised Naturally.</span>
+        </h1>
+
+        <!-- Dynamic Synchronized Breed Pill -->
+        <div class="hero-live-breed hero-anim" style="--anim-delay: 0.26s;">
+          <span class="live-breed-label">Now Featuring</span>
+          <span class="live-breed-name" id="heroActiveBreedPill">சோனாலி கோழி · Sonali Chicken</span>
+        </div>
+
+        <p class="hero-desc hero-anim" style="--anim-delay: 0.34s;">
+          Fresh Sonali, Giriraja, Country Chicken, White Duck, Country Duck &amp; Kadaknath — raised with natural care at our Dharmapuri farm and supplied across Tamil Nadu, Kerala &amp; Karnataka.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-actions hero-anim" style="--anim-delay: 0.44s;">
+          <a href="#products" class="hero-btn-primary">
+            <span>Explore Poultry Products</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <a href="https://wa.me/918754366470" target="_blank" rel="noopener noreferrer" class="hero-btn-secondary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12.031 2c-5.506 0-9.988 4.47-9.992 9.972-.001 1.764.462 3.486 1.344 5.011l-1.428 5.215 5.337-1.399c1.474.802 3.13 1.225 4.819 1.226h.004c5.503 0 9.985-4.47 9.99-9.972.002-2.666-1.036-5.174-2.923-7.063C17.296 3.003 14.7 2 12.031 2zm6.91 14.1c-.3.842-1.745 1.584-2.426 1.688-.68.104-1.503.189-4.834-1.189-3.238-1.343-5.267-4.63-5.429-4.846-.16-.216-1.287-1.701-1.287-3.245 0-1.545.811-2.302 1.096-2.603.284-.3.626-.379.835-.379.208 0 .416.002.597.01.188.008.437-.072.685.52.253.606.862 2.1.938 2.252.076.152.126.33.025.53-.1.2-.152.33-.3.5l-.452.52c-.15.176-.308.368-.13.673.18.304.795 1.31 1.7 2.115.908.804 1.674 1.05 1.977 1.176.304.126.48.104.658-.104.18-.208.777-.905.986-1.213.208-.309.417-.258.7-.152.284.105 1.8.85 2.11 1.004.31.155.518.232.593.363.076.13.076.757-.225 1.6z"/>
+            </svg>
+            <span>Order on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Animated Glass Stats Bento Bar -->
+        <div class="hero-stats hero-anim" style="--anim-delay: 0.56s;">
+          <div class="stat-item">
+            <span class="stat-num" data-target="10" data-suffix="+">10+</span>
+            <span class="stat-label">Years Farming</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="500" data-suffix="+">500+</span>
+            <span class="stat-label">Happy Clients</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="5" data-suffix="K+">5K+</span>
+            <span class="stat-label">Birds Daily</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <span class="stat-num" data-target="3" data-suffix="">3</span>
+            <span class="stat-label">States Served</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Orbital Bento Showcase -->
+      <div class="hero-right hero-anim" style="--anim-delay: 0.34s;">
+        <div class="showcase-orbit-ring" aria-hidden="true"></div>
+
+        <div class="hero-showcase-card" id="heroShowcaseCard">
+          <div class="showcase-media">
+            <img src="assert/Sonali Chicken/so1.jpg" alt="சோனாலி கோழி · Sonali Chicken" id="showcaseImg" class="showcase-img" />
+            <div class="showcase-media-overlay"></div>
+            <div class="showcase-top-bar">
+              <span class="showcase-tag" id="showcaseTag">01 · Sonali</span>
+              <span class="showcase-counter" id="showcaseCounter">01 / 06</span>
+            </div>
+            <div class="showcase-crest-badge">
+              <img src="assert/ATK Poultry Farm Crest Logo.png" alt="ATK Crest" />
+            </div>
+          </div>
+
+          <div class="showcase-body">
+            <div class="showcase-info">
+              <h2 id="showcaseTitle">சோனாலி கோழி · Sonali Chicken</h2>
+              <p id="showcaseDesc">Free-range active Sonali country chickens raised naturally in open farm surroundings.</p>
+            </div>
+
+            <!-- Interactive Thumbnail Dock -->
+            <div class="hero-thumb-dock" id="heroThumbDock" role="tablist" aria-label="Select poultry breed preview"></div>
+
+            <div class="showcase-controls">
+              <div class="showcase-dots" id="showcaseDots" aria-hidden="true"></div>
+              <div class="showcase-arrows">
+                <button type="button" class="showcase-arrow-btn" id="heroPrevBtn" aria-label="Previous slide">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <button type="button" class="showcase-arrow-btn" id="heroNextBtn" aria-label="Next slide">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-progress">
+              <div class="showcase-progress-bar" id="showcaseProgressBar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Trust Cards -->
+        <div class="hero-float-badge float-top-right">
+          <span class="float-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </span>
+          <div>
+            <strong>100% Natural</strong>
+            <small>Bio-secure Farm</small>
+          </div>
+        </div>
+
+        <div class="hero-float-badge float-bottom-left">
+          <span class="float-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+          </span>
+          <div>
+            <strong>Fast Dispatch</strong>
+            <small>TN · KL · KA</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Animated Bottom Breed Marquee -->
+    <div class="hero-marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>சோனாலி கோழி · Sonali Chicken</span>
+        <span>✦</span>
+        <span>கிரிராஜா கோழி · Giriraja Chicken</span>
+        <span>✦</span>
+        <span>நாட்டு கோழி · Country Chicken</span>
+        <span>✦</span>
+        <span>வைட் வாத்து · White Duck</span>
+        <span>✦</span>
+        <span>நாட்டு வாத்து · Country Duck</span>
+        <span>✦</span>
+        <span>கருங்கோழி · Kadaknath Chicken</span>
+        <span>✦</span>
+        <span>சோனாலி கோழி · Sonali Chicken</span>
+        <span>✦</span>
+        <span>கிரிராஜா கோழி · Giriraja Chicken</span>
+        <span>✦</span>
+        <span>நாட்டு கோழி · Country Chicken</span>
+        <span>✦</span>
+        <span>வைட் வாத்து · White Duck</span>
+        <span>✦</span>
+        <span>நாட்டு வாத்து · Country Duck</span>
+        <span>✦</span>
+        <span>கருங்கோழி · Kadaknath Chicken</span>
+        <span>✦</span>
+      </div>
     </div>
   </section>
 
-  <section id="about" class="about">
+  <section id="about" class="about reveal">
     <h2>About Us</h2>
     <p>
       ATK Poultry and Farm is dedicated to providing farm-fresh eggs, healthy
@@ -47,48 +255,15 @@
     </div>
   </section>
 
-  <section id="products" class="products">
-    <h2>Our Products</h2>
-    <div class="product-grid">
-      <div class="card">
-        <img src="assert/sonali chicken.jpg" alt="Country Chicken" />
-        <div class="card-content">
-          <h3>Country Chicken</h3>
-          <p>Farm-fresh, healthy, and organic free-range country chicken raised in a natural environment.</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="assert/broiler chiken.jpg" alt="Broiler Chicken" />
-        <div class="card-content">
-          <h3>Broiler Chicken</h3>
-          <p>Fresh, tender, and hygienically processed high-quality broiler chicken meat.</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="assert/egg.jpeg" alt="Fresh Eggs" />
-        <div class="card-content">
-          <h3>Fresh Eggs</h3>
-          <p>Premium quality, farm-fresh eggs that are clean, organic, and rich in nutrients.</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="assert/chicks.jpg" alt="Chicks" />
-        <div class="card-content">
-          <h3>Chicks</h3>
-          <p>Active, healthy, and fully vaccinated day-old chicks of premium breeds.</p>
-        </div>
-      </div>
-      <div class="card">
-        <img src="assert/feed.jpg" alt="Poultry Feed" />
-        <div class="card-content">
-          <h3>Poultry Feed</h3>
-          <p>Highly nutritious and well-balanced feed formulated for healthy poultry growth.</p>
-        </div>
-      </div>
+  <section id="products" class="products reveal">
+    <h2>Our Poultry Products</h2>
+    <!-- 🐓 Poultry Products Showcase (Tamil & English) -->
+    <div class="breeds-showcase" id="breedsShowcase">
+      <div class="breeds-list" id="breedsList"></div>
     </div>
   </section>
 
-  <section id="services" class="services">
+  <section id="services" class="services reveal">
     <h2>Our Services</h2>
     <p class="section-subtitle">We offer high-quality services to meet all your poultry and farming needs.</p>
     <div class="services-grid">
@@ -151,77 +326,6 @@
         </div>
         <h3>Farm Consultation</h3>
         <p>Expert guidance and consulting services on setting up and managing profitable poultry farms.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 🐥 GALLERY SECTION -->
-  <section id="gallery" class="gallery">
-    <h2>Our Farm Gallery</h2>
-    <p>Take a look at our beautiful poultry farm, premium products, and happy customer memories.</p>
-
-    <div class="gallery-filters">
-      <button class="filter-btn active" data-filter="all">All Photos</button>
-      <button class="filter-btn" data-filter="farm">Farm Images</button>
-      <button class="filter-btn" data-filter="chicken">Chicken Images</button>
-      <button class="filter-btn" data-filter="egg">Egg Images</button>
-      <button class="filter-btn" data-filter="customer">Customer Photos</button>
-    </div>
-
-    <div class="gallery-grid">
-      <div class="gallery-item" data-category="farm">
-        <img src="assert/images.jpeg" alt="Farm view">
-        <div class="gallery-overlay">
-          <span>Scenic Farm View</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="customer">
-        <img src="assert/chicken eating feed.jpeg" alt="Chickens eating feed">
-        <div class="gallery-overlay">
-          <span>Customer Photo - Feeding Flock</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="chicken">
-        <img src="assert/chicks.jpg" alt="Chicks">
-        <div class="gallery-overlay">
-          <span>Active Baby Chicks</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="egg">
-        <img src="assert/egg.jpeg" alt="Egg collection">
-        <div class="gallery-overlay">
-          <span>Fresh Eggs Collection</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="chicken">
-        <img src="assert/broiler chiken.jpg" alt="Broiler chickens">
-        <div class="gallery-overlay">
-          <span>Broiler Chicken Breed</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="chicken">
-        <img src="assert/sonali chicken.jpg" alt="Sonali chicken">
-        <div class="gallery-overlay">
-          <span>Country Chicken (Sonali)</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="chicken">
-        <img src="assert/griraja chicken.jpg" alt="Giriraja chicken">
-        <div class="gallery-overlay">
-          <span>Giriraja Chicken Breed</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="chicken">
-        <img src="assert/kini.jpeg" alt="Kini chicken">
-        <div class="gallery-overlay">
-          <span>Guinea Fowl (Kini Kozhi)</span>
-        </div>
-      </div>
-      <div class="gallery-item" data-category="farm">
-        <img src="https://images.unsplash.com/photo-1528832733334-56a3c7a3a21f" alt="Farmhouse">
-        <div class="gallery-overlay">
-          <span>Modern Farmhouse</span>
-        </div>
       </div>
     </div>
   </section>
@@ -576,6 +680,7 @@
     </div>
   </div>
 
+  <script src="assert/breeds-manifest.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
